@@ -1,15 +1,65 @@
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+
+import java.time.LocalDate;
+
+public class Main {
+
+
+    //task 1  Задание 1
+    public static void isYearLeap(int year) {
+        if (year >= 1582 && ((year % 4 == 0 && year % 100 != 0) || year % 400 == 0)) {
+            System.out.println("Год " + year + " является високосным");
+        } else {
+            System.out.println("Год " + year + " не является високосным");
+        }
+    }
+
+    // task 2 Задание 2
+    public static void checkOsAndYear(int clientDeviceOS, int clientDeviceYear) {
+        String osName = (clientDeviceOS == 0) ? "IOS" : "Android";
+        int currentYear = LocalDate.now().getYear();
+        String versionType = (clientDeviceYear < currentYear) ? "облегченную" : "обычную";
+        System.out.println("Установите " + versionType + " версию приложения для " + osName);
+    }
+
+    // task 3 Задание 3
+    public static int calculateDeliveryDays(int deliveryDistance) {
+        if (deliveryDistance >= 0 && deliveryDistance <= 20) {
+            return 1;
+        } else if (deliveryDistance > 20 && deliveryDistance <= 60) {
+            return 2;
+        } else if (deliveryDistance > 60 && deliveryDistance <= 100) {
+            return 3;
+        } else {
+            return -1;
+        }
+
+    }
+
+
+    public static void main(String[] args) {
+        // Task 1
+        isYearLeap(2000);
+        isYearLeap(2004);
+        isYearLeap(1900);
+        isYearLeap(1582);
+        isYearLeap(1700);
+        // Method 2
+        checkOsAndYear(1, 2025);
+        checkOsAndYear(1, 2014);
+        checkOsAndYear(0, 2025);
+        checkOsAndYear(0, 2014);
+        // Method 3
+        int deliveryDistance = 105;
+        int daysForDelivery = calculateDeliveryDays(deliveryDistance);
+        if (daysForDelivery == -1) {
+            System.out.println("Доставка невозможна");
+
+    } else {
+
+            System.out.println("Потребуется дней " + daysForDelivery);
         }
     }
 }
